@@ -1,0 +1,40 @@
+{
+  "name": "Attendance",
+  "type": "object",
+  "properties": {
+    "student_email": {
+      "type": "string",
+      "description": "Email of the student"
+    },
+    "session_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "session_type": {
+      "type": "string",
+      "enum": [
+        "TDC_Theory",
+        "PDC_Practical"
+      ],
+      "description": "Type of session"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "present",
+        "absent",
+        "late"
+      ],
+      "default": "present"
+    },
+    "remarks": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "student_email",
+    "session_date",
+    "session_type",
+    "status"
+  ]
+}

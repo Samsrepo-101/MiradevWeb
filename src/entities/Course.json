@@ -1,0 +1,76 @@
+{
+  "name": "Course",
+  "type": "object",
+  "properties": {
+    "course_type": {
+      "type": "string",
+      "enum": [
+        "TDC",
+        "PDC_2_Wheels",
+        "PDC_4_Wheels"
+      ],
+      "description": "Type of driving course"
+    },
+    "title": {
+      "type": "string",
+      "description": "Course title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Brief description of the course"
+    },
+    "duration_hours": {
+      "type": "number",
+      "description": "Number of required training hours"
+    },
+    "fee": {
+      "type": "number",
+      "description": "Course fee in PHP"
+    },
+    "schedule": {
+      "type": "string",
+      "description": "Class schedule description"
+    },
+    "max_students": {
+      "type": "number",
+      "description": "Maximum students per batch"
+    },
+    "avail_slots": {
+      "type": "number",
+      "description": "Remaining available slots"
+    },
+    "instructor_name": {
+      "type": "string",
+      "description": "Name of assigned instructor"
+    },
+    "course_location": {
+      "type": "string",
+      "description": "Class location"
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of topics covered"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Course image URL"
+    }
+  },
+  "required": [
+    "course_type",
+    "title",
+    "fee",
+    "duration_hours"
+  ]
+}

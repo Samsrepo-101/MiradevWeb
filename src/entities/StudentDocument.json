@@ -1,0 +1,45 @@
+{
+  "name": "StudentDocument",
+  "type": "object",
+  "properties": {
+    "student_email": {
+      "type": "string"
+    },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "Medical Certificate",
+        "TDC Certificate",
+        "Valid ID (Front)",
+        "Valid ID (Back)",
+        "PSA Birth Certificate"
+      ],
+      "description": "Type of document"
+    },
+    "file_url": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "submitted",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending"
+    },
+    "date_submitted": {
+      "type": "string",
+      "format": "date"
+    },
+    "remarks": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "student_email",
+    "document_type",
+    "status"
+  ]
+}

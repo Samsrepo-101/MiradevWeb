@@ -1,0 +1,52 @@
+{
+  "name": "Certificate",
+  "type": "object",
+  "properties": {
+    "student_email": {
+      "type": "string"
+    },
+    "student_name": {
+      "type": "string"
+    },
+    "certificate_type": {
+      "type": "string",
+      "enum": [
+        "TDC_Completion",
+        "PDC_Completion"
+      ]
+    },
+    "cert_number": {
+      "type": "string"
+    },
+    "issue_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "expiry_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "cert_status": {
+      "type": "string",
+      "enum": [
+        "eligible",
+        "issued",
+        "not_yet",
+        "expired",
+        "revoked"
+      ],
+      "default": "not_yet"
+    },
+    "issued_by": {
+      "type": "string"
+    },
+    "file_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "student_email",
+    "certificate_type",
+    "cert_status"
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "name": "Enrollment",
+  "type": "object",
+  "properties": {
+    "student_email": {
+      "type": "string",
+      "description": "Email of the enrolled student"
+    },
+    "first_name": {
+      "type": "string"
+    },
+    "middle_name": {
+      "type": "string"
+    },
+    "last_name": {
+      "type": "string"
+    },
+    "date_of_birth": {
+      "type": "string",
+      "format": "date"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "Male",
+        "Female",
+        "Other"
+      ]
+    },
+    "civil_status": {
+      "type": "string",
+      "enum": [
+        "Single",
+        "Married",
+        "Widowed",
+        "Separated"
+      ]
+    },
+    "email": {
+      "type": "string"
+    },
+    "mobile_number": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "course_type": {
+      "type": "string",
+      "enum": [
+        "TDC",
+        "PDC_2_Wheels",
+        "PDC_4_Wheels"
+      ]
+    },
+    "emergency_contact_name": {
+      "type": "string"
+    },
+    "emergency_contact_relationship": {
+      "type": "string"
+    },
+    "emergency_contact_number": {
+      "type": "string"
+    },
+    "medical_certificate_url": {
+      "type": "string"
+    },
+    "valid_id_url": {
+      "type": "string"
+    },
+    "psa_birth_certificate_url": {
+      "type": "string"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "Cash",
+        "GCash",
+        "PayMaya"
+      ]
+    },
+    "payment_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "paid",
+        "overdue"
+      ],
+      "default": "pending"
+    },
+    "enrollment_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending"
+    },
+    "progress_status": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "ongoing",
+        "completed"
+      ],
+      "default": "not_started"
+    },
+    "tdc_progress": {
+      "type": "number",
+      "default": 0,
+      "description": "TDC progress percentage"
+    },
+    "pdc_progress": {
+      "type": "number",
+      "default": 0,
+      "description": "PDC progress percentage"
+    }
+  },
+  "required": [
+    "first_name",
+    "last_name",
+    "course_type",
+    "email"
+  ]
+}

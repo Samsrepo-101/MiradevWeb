@@ -1,0 +1,176 @@
+﻿Tables_in_miradev_dsms
+admin_activity_log
+admin_preferences
+admin_table
+attendance_table
+certificate_request_table
+certificate_table
+course_table
+document_requirements
+enrollment_table
+student_notifications
+student_table
+super_admin_table
+system_settings
+testimonials_table
+TABLE_NAME	COLUMN_NAME	DATA_TYPE	COLUMN_KEY	IS_NULLABLE
+admin_activity_log	log_id	int	PRI	NO
+admin_activity_log	actor_id	int	MUL	NO
+admin_activity_log	actor_type	enum		NO
+admin_activity_log	action_type	varchar	MUL	NO
+admin_activity_log	description	text		YES
+admin_activity_log	ip_address	varchar		YES
+admin_activity_log	timestamp	datetime	MUL	NO
+admin_preferences	admin_id	int	PRI	NO
+admin_preferences	theme	enum		NO
+admin_preferences	table_density	enum		NO
+admin_preferences	compact_sidebar	tinyint		NO
+admin_preferences	updated_at	datetime		NO
+admin_table	admin_id	int	PRI	NO
+admin_table	username	varchar	UNI	NO
+admin_table	password	varchar		NO
+admin_table	full_name	varchar		NO
+admin_table	email	varchar	UNI	NO
+admin_table	contact_number	varchar		NO
+admin_table	role	enum	MUL	NO
+admin_table	address	varchar		NO
+admin_table	date_of_birth	date		NO
+admin_table	status	enum	MUL	NO
+admin_table	last_login	datetime		YES
+admin_table	hire_date	date		NO
+admin_table	license_number	varchar		YES
+admin_table	date_added	datetime		NO
+admin_table	last_updated	datetime		NO
+attendance_table	attendance_id	int	PRI	NO
+attendance_table	enrollment_id	int	MUL	NO
+attendance_table	instructor_id	int	MUL	NO
+attendance_table	training_day	int		NO
+attendance_table	session_date	date	MUL	NO
+attendance_table	session_type	enum		NO
+attendance_table	hours	decimal		NO
+attendance_table	time_in	time		YES
+attendance_table	time_out	time		YES
+attendance_table	venue	varchar		NO
+attendance_table	vehicle_used	varchar		YES
+attendance_table	weather_condition	enum		YES
+attendance_table	score	decimal		YES
+attendance_table	status	enum		NO
+attendance_table	remarks	varchar		YES
+attendance_table	date_added	datetime		NO
+certificate_request_table	request_id	int	PRI	NO
+certificate_request_table	student_id	int	MUL	NO
+certificate_request_table	enrollment_id	int	MUL	NO
+certificate_request_table	request_reason	text		NO
+certificate_request_table	request_status	enum	MUL	NO
+certificate_request_table	requested_at	datetime		NO
+certificate_request_table	reviewed_at	datetime		YES
+certificate_request_table	reviewed_by	int		YES
+certificate_request_table	remarks	text		YES
+certificate_request_table	last_updated	datetime		NO
+certificate_table	certificate_id	int	PRI	NO
+certificate_table	enrollment_id	int	MUL	NO
+certificate_table	cert_type	enum		NO
+certificate_table	cert_status	enum	MUL	NO
+certificate_table	cert_number	varchar	UNI	YES
+certificate_table	issued_by	int	MUL	YES
+certificate_table	verified_by	int	MUL	YES
+certificate_table	certificate_issuance_date	date	MUL	YES
+certificate_table	student_permit_code	varchar		YES
+certificate_table	permit_issue_date	date		YES
+certificate_table	expiry_date	date		YES
+certificate_table	is_released	tinyint		NO
+certificate_table	release_date	date		YES
+certificate_table	release_mode	enum		YES
+certificate_table	remarks	text		YES
+certificate_table	date_added	datetime		NO
+certificate_table	last_updated	datetime		NO
+course_table	course_id	int	PRI	NO
+course_table	course_type	enum		NO
+course_table	license_code	varchar		YES
+course_table	description	varchar		NO
+course_table	duration_hours	int		NO
+course_table	fee	decimal		NO
+course_table	is_active	tinyint		NO
+document_requirements	doc_req_id	int	PRI	NO
+document_requirements	student_id	int	UNI	NO
+document_requirements	valid_id	varchar		YES
+document_requirements	valid_id_date	date		YES
+document_requirements	valid_id_status	enum		NO
+document_requirements	birth_certificate	varchar		YES
+document_requirements	birth_certificate_date	date		YES
+document_requirements	birth_certificate_status	enum		NO
+document_requirements	medical_certificate	varchar		YES
+document_requirements	medical_certificate_date	date		YES
+document_requirements	medical_certificate_status	enum		NO
+document_requirements	tdc_certificate	varchar		YES
+document_requirements	tdc_certificate_date	date		YES
+document_requirements	tdc_certificate_status	enum		NO
+document_requirements	student_permit	varchar		YES
+document_requirements	student_permit_date	date		YES
+document_requirements	student_permit_status	enum		NO
+document_requirements	tdc_payment_method	enum		YES
+document_requirements	tdc_payment_date	date		YES
+document_requirements	pdc_payment_date	date		YES
+document_requirements	date_added	datetime		NO
+document_requirements	last_updated	datetime		NO
+enrollment_table	enrollment_id	int	PRI	NO
+enrollment_table	student_id	int	MUL	NO
+enrollment_table	course_id	int	MUL	NO
+enrollment_table	approval_by_admin_id	int	MUL	YES
+enrollment_table	enrollment_date	date	MUL	YES
+enrollment_table	TDC_enrolled_at	date		YES
+enrollment_table	PDC_enrolled_at	date		YES
+enrollment_table	date_registered	date		NO
+enrollment_table	payment_status	enum	MUL	NO
+enrollment_table	payment_method	enum		YES
+enrollment_table	receipt	varchar		YES
+enrollment_table	enrolled_status	enum	MUL	NO
+enrollment_table	progress_status	enum	MUL	YES
+enrollment_table	accumulated_hours	decimal		NO
+enrollment_table	completion_date	date		YES
+enrollment_table	last_updated	datetime		NO
+student_notifications	notification_id	int	PRI	NO
+student_notifications	student_id	int	MUL	NO
+student_notifications	notification_type	varchar		NO
+student_notifications	message	text		NO
+student_notifications	is_read	tinyint	MUL	NO
+student_notifications	created_at	datetime		NO
+student_table	student_id	int	PRI	NO
+student_table	first_name	varchar		NO
+student_table	middle_name	varchar		YES
+student_table	last_name	varchar		NO
+student_table	date_of_birth	date		NO
+student_table	sex	enum		NO
+student_table	marital_status	enum		NO
+student_table	email	varchar	UNI	NO
+student_table	password	varchar		NO
+student_table	contact_number	varchar		NO
+student_table	address	varchar		NO
+student_table	emergency_person_name	varchar		YES
+student_table	emergency_person_contact	varchar		YES
+student_table	medcert_status	enum		NO
+student_table	date_registered	date	MUL	NO
+student_table	status	enum	MUL	NO
+super_admin_table	superadmin_id	int	PRI	NO
+super_admin_table	username	varchar	UNI	NO
+super_admin_table	password	varchar		NO
+super_admin_table	full_name	varchar		NO
+super_admin_table	email	varchar	UNI	NO
+super_admin_table	contact_number	varchar		NO
+super_admin_table	address	varchar		NO
+super_admin_table	date_of_birth	date		NO
+super_admin_table	status	enum		NO
+super_admin_table	last_login	datetime		YES
+super_admin_table	profile_image	varchar		YES
+super_admin_table	date_added	datetime		NO
+super_admin_table	last_updated	datetime		NO
+system_settings	setting_key	varchar	PRI	NO
+system_settings	setting_value	text		NO
+system_settings	category	varchar		NO
+system_settings	updated_at	datetime		NO
+testimonials_table	testimonial_id	int	PRI	NO
+testimonials_table	student_id	int	MUL	NO
+testimonials_table	rating	tinyint		NO
+testimonials_table	testimonial_text	text		NO
+testimonials_table	is_approved	tinyint		NO
+testimonials_table	created_at	datetime		NO
